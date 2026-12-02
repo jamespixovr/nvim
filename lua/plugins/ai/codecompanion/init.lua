@@ -5,6 +5,7 @@ return {
     dependencies = {
       'hakonharnes/img-clip.nvim',
       'jarmex/codecompanion-gitcommit.nvim',
+      'lalitmee/codecompanion-spinners.nvim',
     },
     cmd = {
       'CodeCompanionChat',
@@ -105,7 +106,7 @@ return {
       --   end,
       -- })
 
-      require('plugins.ai.codecompanion.spinner').codecompanion_snacks()
+      -- require('plugins.ai.codecompanion.spinner').codecompanion_snacks()
     end,
   },
 }

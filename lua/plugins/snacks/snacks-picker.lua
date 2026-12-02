@@ -207,7 +207,7 @@ return {
     {
       'g,',
       function()
-        Snacks.picker.explorer()
+        Snacks.picker.explorer({ hidden = true, ignored = true, exclude = { '.DS_Store', '.rumdl_cache' } })
       end,
       desc = '󰙅 File tree',
     },

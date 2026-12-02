@@ -91,10 +91,10 @@ keymap({ 'n', 'i' }, '<esc>', '<cmd>noh<cr><esc>', { desc = 'Escape and clear hl
 keymap('n', '<leader>ll', '<cmd>Lazy<cr>', { desc = 'Lazy' })
 
 -- windows
-keymap('n', '<leader>ww', '<C-W>p', { desc = 'Other window', remap = true })
+-- keymap('n', '<leader>ww', '<C-W>p', { desc = 'Other window', remap = true })
 keymap('n', '<leader>wd', '<C-W>c', { desc = 'Delete window', remap = true })
-keymap('n', '<leader>w-', '<C-W>s', { desc = 'Split window below', remap = true })
-keymap('n', '<leader>w|', '<C-W>v', { desc = 'Split window right', remap = true })
+keymap('n', '<leader>ws', '<C-W>s', { desc = 'Split window below', remap = true })
+keymap('n', '<leader>wv', '<C-W>v', { desc = 'Split window right', remap = true })
 -- keymap('n', '<leader>-', '<C-W>s', { desc = 'Split window below', remap = true })
 -- keymap('n', '<leader>|', '<C-W>v', { desc = 'Split window right', remap = true })
 

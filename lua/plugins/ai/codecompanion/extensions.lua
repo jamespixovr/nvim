@@ -122,4 +122,9 @@ return {
   --     style = 'snacks',
   --   },
   -- },
+  spinner = {
+    opts = {
+      style = 'lualine',
+    },
+  },
 }

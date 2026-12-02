@@ -34,6 +34,10 @@ local config = {
       importModuleSpecifier = 'relative',
       updateImportsOnFileMove = { enabled = 'always' },
       suggest = { completeFunctionCalls = true },
+      hover = {
+        --- https://github.com/microsoft/TypeScript/pull/61662
+        maximumLength = 99999,
+      },
       inlayHints = {
         enumMemberValues = { enabled = true },
         functionLikeReturnTypes = { enabled = true },
@@ -61,6 +65,9 @@ local config = {
         enumMemberValues = { enabled = true },
       },
       lib = { 'ES2020', 'DOM' },
+      preferences = {
+        importModuleSpecifier = 'non-relative', -- "relative", "project-relative",,
+      },
     },
   },
   init_options = {
