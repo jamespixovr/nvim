@@ -1,6 +1,19 @@
 ---@diagnostic disable: need-check-nil
 local configs = require('helpers.configs')
 
+-- Config path lookup per linter; nil means run on the tool's own defaults
+local config_resolvers = {
+  markdownlint = function(dirname)
+    return configs.markdownlint_config(dirname)
+  end,
+  yamllint = function()
+    return configs.ensure_global_config_exists('yamllint.yaml')
+  end,
+}
+
+-- Each tool spells its config flag differently
+local config_flags = { markdownlint = '--config', yamllint = '-c' }
+
 -- List active linters for the current filetype
 local function ListActiveLinters()
   local ok, lint = pcall(require, 'lint')
@@ -53,12 +66,10 @@ local function lint_buffer()
     lint.try_lint(names, {
       -- config path varies per buffer and args only takes per-element functions
       wrap_linter = function(linter)
-        if linter.name ~= 'markdownlint' then
-          return linter
-        end
-        local config_path = configs.markdownlint_config(ctx.dirname)
-        if config_path then
-          linter.args = vim.list_extend(linter.args or {}, { '--config', config_path })
+        local resolve, flag = config_resolvers[linter.name], config_flags[linter.name]
+        local config_path = resolve and resolve(ctx.dirname)
+        if flag and config_path then
+          linter.args = vim.list_extend(linter.args or {}, { flag, config_path })
         end
         return linter
       end,

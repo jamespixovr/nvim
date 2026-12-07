@@ -5,7 +5,7 @@ return {
     dependencies = {
       'hakonharnes/img-clip.nvim',
       'jarmex/codecompanion-gitcommit.nvim',
-      'lalitmee/codecompanion-spinners.nvim',
+      -- 'lalitmee/codecompanion-spinners.nvim',
     },
     cmd = {
       'CodeCompanionChat',
@@ -41,7 +41,7 @@ return {
         mcp = require('plugins.ai.codecompanion.mcp').mcpServers,
         skills = strategies.skills,
         opts = {
-          log_level = 'DEBUG',
+          log_level = 'INFO',
         },
         rules = {
           claude = {
@@ -59,23 +59,21 @@ return {
             files = {
               vim.fn.stdpath('config') .. '/prompts/personal-programming.md',
               os.getenv('HOME') .. '/.agent/AGENTS.md',
-              { path = '~/.config/personal/PERSONAL.md', parser = 'codecompanion' },
+              { path = '~/.config/nvim/PERSONAL.md', parser = 'codecompanion' },
               { path = 'CLAUDE.md', parser = 'claude' },
               { path = 'AGENTS.md', parser = 'claude' },
             },
           },
           personal = {
-            description = 'Personal rules and code philosophy',
             files = {
-              { path = '~/.config/personal/PERSONAL.md', parser = 'codecompanion' },
+              { path = '~/.config/nvim/PERSONAL.md', parser = 'codecompanion' },
             },
           },
           opts = {
             chat = {
-              autoload = { 'personal' },
-              autoload_groups_in_prompt_library = true,
-              -- autoload = 'default',
               enabled = true,
+              autoload = { 'default', 'personal' },
+              autoload_groups_in_prompt_library = true,
             },
           },
         },
@@ -106,7 +104,7 @@ return {
       --   end,
       -- })
 
-      -- require('plugins.ai.codecompanion.spinner').codecompanion_snacks()
+      require('plugins.ai.codecompanion.spinner').codecompanion_snacks()
     end,
   },
 }

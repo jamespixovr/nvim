@@ -3,13 +3,13 @@ local config = {
   filetypes = { 'markdown', 'text', 'tex', 'typst', 'html', 'javascriptreact', 'typescriptreact' },
   settings = {
     ['harper-ls'] = {
+      userDictPath = vim.fn.stdpath('config') .. '/spell/en.utf-8.add', -- share it with vim's spellcheck
       codeActions = {
         forceStable = true,
         forceLower = true,
         addWords = true,
       },
       diagnosticSeverity = 'hint',
-      userDictPath = vim.o.spellfile, -- share it with vim's spellcheck
       markdown = { IgnoreLinkTitle = true },
       dialect = 'American',
       linters = {
@@ -26,6 +26,15 @@ local config = {
         UseTitleCase = false,
         ExpandMinimum = false,
         ExpandMemoryShorthands = false,
+        Dashes = false,
+        ExpandConfiguration = false,
+        HaveTakeALook = false,
+        NoFrenchSpaces = false,
+        NumericRangeEnDash = false,
+        SplitWords = false,
+        ToDoHyphen = false,
+        ToTwoToo = false,
+        UseEllipsisCharacter = false,
       },
       -- isolateEnglish = false,
     },

@@ -18,8 +18,8 @@ return {
         env = { api_key = os.getenv('OPENROUTER_API_KEY') },
         schema = {
           model = {
-            default = 'amazon/ergo-1.0',
-            -- default = '~deepseek/deepseek-v4-flash-latest',
+            -- default = 'google/gemini-4-neon',
+            default = 'deepseek/deepseek-v4.1-flash-1214:nitro',
           },
         },
       },
@@ -29,7 +29,7 @@ return {
         env = { api_key = 'OPENROUTER_API_KEY' },
         opts = { session_id = 'title_generation' },
         schema = {
-          model = { default = 'deepseek/deepseek-v4-flash-0731' },
+          model = { default = 'deepseek/deepseek-v4.1-flash-1214:nitro' },
           ['reasoning.effort'] = { enabled = false },
         },
       })
