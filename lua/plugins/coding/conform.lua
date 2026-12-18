@@ -21,7 +21,7 @@ return {
 
     local web_formatter = function(bufnr)
       if conform.get_formatter_info('biome', bufnr).available then
-        return { 'biome', 'biome-organize-imports' }
+        return { 'biome' }
       else
         return { 'prettierd', 'prettier', stop_after_first = true }
       end
@@ -163,7 +163,9 @@ return {
               path = ctx.dirname,
             })[1]
 
-            local args = { 'format', '--stdin-file-path', '$FILENAME' }
+            -- one spawn formats and organizes imports (assist is on by default),
+            -- so the whole chain fits the 500ms on-save budget; --assist-enabled is v2-only
+            local args = { 'check', '--write', '--linter-enabled=false', '--stdin-file-path', '$FILENAME' }
 
             local global_config_path = not local_config and configs.ensure_global_config_exists('biome.json')
             if global_config_path then
